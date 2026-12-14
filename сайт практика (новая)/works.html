@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Результаты учебных заданий, распределённые по тематическим разделам.">
+  <title>Учебные работы — hiro, портфолио Базарбая Ислама</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/hiro.css">
+  <link rel="stylesheet" href="css/polish.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+  <script src="js/theme.js"></script>
+</head>
+<body data-section="works">
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#content">Перейти к содержимому</a>
+  <header class="header">
+    <div class="header-inner">
+      <a class="logo" href="index.html" aria-label="hiro — на главную"><span class="logo-mark" aria-hidden="true">h</span><span class="logo-text">hiro<small>Базарбай Ислам</small></span></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainNav">Меню</button>
+      <nav class="nav" id="mainNav" aria-label="Разделы сайта"><a href="index.html">Главная</a><a href="works.html" class="active" aria-current="page">Учебные работы</a><a href="models.html">Blender</a><a href="figma.html">Figma</a><a href="ux.html">UX/UI</a><a href="tech.html">HTML, CSS, JS</a><a href="feedback.html">Отзывы</a></nav>
+      <div class="header-actions">
+        <button class="search-btn" type="button" aria-label="Поиск по сайту" title="Поиск по сайту (Ctrl+K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>Поиск</span><kbd>Ctrl K</kbd></button>
+        <button class="fx-btn" type="button" aria-pressed="true" aria-label="3D-графика">3D</button>
+        <button class="theme-btn" type="button" aria-label="Сменить тему">☾</button>
+      </div>
+    </div>
+  </header>
+  <div class="hero hero--video">
+    <div class="hero-bg" aria-hidden="true"><video autoplay muted loop playsinline preload="metadata" poster="video/forest.jpg"><source src="video/forest.mp4" type="video/mp4"></video></div><div class="hero-inner">
+    <span class="step">Результаты практики</span>
+    <h1>Учебные работы</h1>
+    <p>Все задания распределены по темам. Найдите работу по слову или выберите раздел — внутри каждой работы есть таблицы, схемы, алгоритмы и пояснения.</p>
+  </div></div>
+  <main class="page" id="content">
+    <div class="toolbar">
+      <label class="sr-only" for="worksSearch">Поиск по работам</label>
+      <input type="search" id="worksSearch" placeholder="Поиск: например «Windows», «пароль», «принтер»…" autocomplete="off">
+    </div>
+    <div class="chips" id="groupChips" role="group" aria-label="Фильтр по разделам"></div>
+    <p class="counter-line" id="worksCount" aria-live="polite"></p>
+    <div id="worksList"></div>
+    <noscript><ul><li><a href="safety.html">Безопасная работа с компьютером и периферией</a></li><li><a href="diagnostics.html">Диагностика ноутбука и проверка периферии</a></li><li><a href="maintenance.html">Обслуживание и ремонт персонального компьютера</a></li><li><a href="os.html">Установка и настройка операционных систем</a></li><li><a href="software.html">Прикладные программы и антивирусная защита</a></li><li><a href="security.html">Защита информации и резервное копирование</a></li><li><a href="models.html">3D-модели в Blender</a></li><li><a href="figma.html">Интерактивные прототипы в Figma</a></li><li><a href="tech.html">HTML, CSS и JavaScript этого сайта</a></li><li><a href="feedback.html">База данных отзывов</a></li></ul></noscript>
+  </main>
+  <footer class="site-footer">
+    <p class="footer-word" aria-hidden="true">HIRO</p>
+    <div class="footer-inner">
+      <div><b>Базарбай Ислам</b>, псевдоним hiro<br>Группа WD-2-135. Учебный проект — сайт-портфолио по практике ИСА ПТК, 2026</div>
+      <div class="footer-links"><a href="works.html">Учебные работы</a><a href="feedback.html">Оставить отзыв</a><a href="admin.html">Вход для владельца</a></div>
+    </div>
+  </footer>
+  <script src="js/works-data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/works.js"></script>
+  <script src="js/scene3d.js"></script>
+</body>
+</html>

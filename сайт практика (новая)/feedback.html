@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Оставьте отзыв о работах портфолио: форма сохраняет данные в базу и сразу показывает их на сайте.">
+  <title>Отзывы — hiro, портфолио Базарбая Ислама</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/hiro.css">
+  <link rel="stylesheet" href="css/polish.css">
+  <script src="js/theme.js"></script>
+</head>
+<body data-section="feedback">
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#content">Перейти к содержимому</a>
+  <header class="header">
+    <div class="header-inner">
+      <a class="logo" href="index.html" aria-label="hiro — на главную"><span class="logo-mark" aria-hidden="true">h</span><span class="logo-text">hiro<small>Базарбай Ислам</small></span></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainNav">Меню</button>
+      <nav class="nav" id="mainNav" aria-label="Разделы сайта"><a href="index.html">Главная</a><a href="works.html">Учебные работы</a><a href="models.html">Blender</a><a href="figma.html">Figma</a><a href="ux.html">UX/UI</a><a href="tech.html">HTML, CSS, JS</a><a href="feedback.html" class="active" aria-current="page">Отзывы</a></nav>
+      <div class="header-actions">
+        <button class="search-btn" type="button" aria-label="Поиск по сайту" title="Поиск по сайту (Ctrl+K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>Поиск</span><kbd>Ctrl K</kbd></button>
+        
+        <button class="theme-btn" type="button" aria-label="Сменить тему">☾</button>
+      </div>
+    </div>
+  </header>
+  <div class="hero"><div class="hero-inner">
+    <span class="step">Веб-разработка и базы данных</span>
+    <h1>Отзывы о работах</h1>
+    <p>Оцените любую работу портфолио. Отзыв сохраняется в базу данных и сразу появляется в списке. Ваш e-mail никто, кроме автора, не увидит.</p>
+  </div></div>
+  <main class="page" id="content">
+    <div class="two-col">
+      <section class="panel" aria-labelledby="formTitle">
+        <h2 id="formTitle" style="margin-top:0">Оставить отзыв</h2>
+        <form id="reviewForm" novalidate>
+          <fieldset style="border:0;padding:0;margin:0">
+            <legend class="hint" style="margin-bottom:10px">О вас</legend>
+            <div class="form-grid">
+              <div class="field" data-field="name"><label for="name">Имя <span class="req">*</span></label><input type="text" id="name" name="name" maxlength="60" autocomplete="given-name" required><div class="field-error"></div></div>
+              <div class="field" data-field="city"><label for="city">Город <span class="opt">(необязательно)</span></label><input type="text" id="city" name="city" maxlength="60" autocomplete="address-level2"><div class="field-error"></div></div>
+            </div>
+            <div class="field" data-field="email"><label for="email">E-mail <span class="req">*</span></label><input type="email" id="email" name="email" maxlength="254" autocomplete="email" required><div class="hint">Не публикуется — нужен, только чтобы автор мог ответить.</div><div class="field-error"></div></div>
+          </fieldset>
+          <fieldset style="border:0;padding:0;margin:0">
+            <legend class="hint" style="margin-bottom:10px">Отзыв</legend>
+            <div class="field" data-field="project"><label for="project">Работа <span class="req">*</span></label><select id="project" name="project" required><option value="">— выберите работу —</option></select><div class="field-error"></div></div>
+            <div class="field" data-field="rating"><fieldset class="rating-input"><legend>Оценка <span class="req">*</span></legend><input type="radio" name="rating" id="r5" value="5"><label for="r5">5 ★</label><input type="radio" name="rating" id="r4" value="4"><label for="r4">4 ★</label><input type="radio" name="rating" id="r3" value="3"><label for="r3">3 ★</label><input type="radio" name="rating" id="r2" value="2"><label for="r2">2 ★</label><input type="radio" name="rating" id="r1" value="1"><label for="r1">1 ★</label></fieldset><div class="field-error"></div></div>
+            <div class="field" data-field="comment"><label for="comment">Текст отзыва <span class="req">*</span></label><textarea id="comment" name="comment" maxlength="1000" required></textarea><div class="hint" id="commentCounter">0 / 1000</div><div class="field-error"></div></div>
+          </fieldset>
+          <p class="hint"><span class="req">*</span> — обязательные поля</p>
+          <button class="btn" type="submit">Отправить отзыв</button>
+          <div class="alert" id="formResult" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <section aria-labelledby="listTitle">
+        <h2 id="listTitle" style="margin-top:0">Отзывы посетителей</h2>
+        <p class="hint">Хранилище: <span class="mode-badge" id="dbMode"></span></p>
+        <div class="summary-bar">
+          <div class="stat"><b id="statCount">—</b><span>отзывов</span></div>
+          <div class="stat"><b id="statAvg">—</b><span>средняя оценка</span></div>
+          <div class="stat"><b id="statFive">—</b><span>оценок «5»</span></div>
+          <div class="stat"><b id="statTop" style="font-size:15px">—</b><span>больше всего отзывов</span></div>
+        </div>
+        <div class="toolbar">
+          <label class="sr-only" for="reviewSearch">Поиск по отзывам</label>
+          <input type="search" id="reviewSearch" placeholder="Поиск по имени или тексту">
+          <label class="sr-only" for="projectFilter">Фильтр по работе</label>
+          <select id="projectFilter"><option value="all">Все работы</option></select>
+          <label class="sr-only" for="reviewSort">Сортировка</label>
+          <select id="reviewSort"><option value="new">Сначала новые</option><option value="old">Сначала старые</option><option value="best">Сначала высокие оценки</option><option value="worst">Сначала низкие оценки</option><option value="name">По имени (А–Я)</option></select>
+          <button class="btn btn-secondary btn-small" type="button" id="refreshBtn">Обновить</button>
+        </div>
+        <div class="alert" id="listStatus" role="status" aria-live="polite"></div>
+        <div class="review-list" id="reviewsList"></div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <p class="footer-word" aria-hidden="true">HIRO</p>
+    <div class="footer-inner">
+      <div><b>Базарбай Ислам</b>, псевдоним hiro<br>Группа WD-2-135. Учебный проект — сайт-портфолио по практике ИСА ПТК, 2026</div>
+      <div class="footer-links"><a href="works.html">Учебные работы</a><a href="feedback.html">Оставить отзыв</a><a href="admin.html">Вход для владельца</a></div>
+    </div>
+  </footer>
+  <script src="js/works-data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/database.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/feedback.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Три интерактивных прототипа в Figma: доставка еды, приют для животных и электронная библиотека.">
+  <title>Прототипы в Figma — hiro, портфолио Базарбая Ислама</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/hiro.css">
+  <link rel="stylesheet" href="css/polish.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+  <script src="js/theme.js"></script>
+</head>
+<body data-section="figma">
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#content">Перейти к содержимому</a>
+  <header class="header">
+    <div class="header-inner">
+      <a class="logo" href="index.html" aria-label="hiro — на главную"><span class="logo-mark" aria-hidden="true">h</span><span class="logo-text">hiro<small>Базарбай Ислам</small></span></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainNav">Меню</button>
+      <nav class="nav" id="mainNav" aria-label="Разделы сайта"><a href="index.html">Главная</a><a href="works.html">Учебные работы</a><a href="models.html">Blender</a><a href="figma.html" class="active" aria-current="page">Figma</a><a href="ux.html">UX/UI</a><a href="tech.html">HTML, CSS, JS</a><a href="feedback.html">Отзывы</a></nav>
+      <div class="header-actions">
+        <button class="search-btn" type="button" aria-label="Поиск по сайту" title="Поиск по сайту (Ctrl+K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>Поиск</span><kbd>Ctrl K</kbd></button>
+        <button class="fx-btn" type="button" aria-pressed="true" aria-label="3D-графика">3D</button>
+        <button class="theme-btn" type="button" aria-label="Сменить тему">☾</button>
+      </div>
+    </div>
+  </header>
+  <div class="hero hero--video">
+    <div class="hero-bg" aria-hidden="true"><video autoplay muted loop playsinline preload="metadata" poster="video/sakura.jpg"><source src="video/sakura.mp4" type="video/mp4"></video></div><div class="hero-inner">
+    <span class="step">Дизайн интерфейсов</span>
+    <h1>Прототипы в Figma</h1>
+    <p>Три проекта с разным назначением. В каждом — несколько связанных экранов, единый стиль, компоненты и кликабельные переходы в режиме прототипа.</p>
+  </div></div>
+  <main class="page" id="content">
+    <div class="chips" role="navigation" aria-label="Проекты"><a class="chip" href="#sytno">«Сытно»</a><a class="chip" href="#paws">«Добрые лапы»</a><a class="chip" href="#library">Электронная библиотека</a></div>
+<article class="project" id="sytno">
+  <div class="project-head"><div><span class="meta">Мобильное приложение · 10 экранов</span><h2>«Сытно» — доставка еды</h2></div>
+  <div class="btn-row"><a class="btn" href="https://www.figma.com/proto/ltOcCjfdu8pVxkUfWw7B90/UI-UX?node-id=1-5407&amp;starting-point-node-id=1-5407&amp;scaling=scale-down" target="_blank" rel="noopener">Открыть прототип ↗</a> <button class="btn btn-secondary" type="button" data-modal="m-sytno">Сценарий и детали</button></div></div>
+  <p>Приложение, в котором можно выбрать ресторан, собрать заказ, оплатить его и следить за курьером. Задача — сделать путь от голода до заказа максимально коротким.</p>
+  <div class="embed" data-embed="https://www.figma.com/embed?embed_host=share&amp;url=https%3A%2F%2Fwww.figma.com%2Fproto%2FltOcCjfdu8pVxkUfWw7B90%2FUI-UX%3Fnode-id%3D1-5407%26starting-point-node-id%3D1-5407%26scaling%3Dscale-down">
+    <div class="embed-cover"><div><p>Интерактивный прототип можно запустить прямо здесь — экраны кликабельные.</p><button class="btn" type="button" data-load-embed>▶ Запустить прототип на странице</button></div></div>
+  </div>
+  <h3>Основные экраны</h3>
+  <ul class="screens"><li><b>Главная</b>категории и рестораны</li><li><b>Меню ресторана</b>блюда по разделам</li><li><b>Блюдо</b>порция S/M/L и количество</li><li><b>Корзина</b>состав и сумма</li><li><b>Оформление</b>адрес и оплата</li><li><b>Заказ подтверждён</b>обратная связь</li><li><b>Отслеживание</b>статус заказа</li><li><b>Курьер рядом</b>уведомление</li><li><b>Поиск</b>блюда и рестораны</li><li><b>Профиль</b>данные и заказы</li></ul>
+  <p class="hint">Макет со всеми экранами: <a href="https://www.figma.com/design/ltOcCjfdu8pVxkUfWw7B90/UI-UX?node-id=1-5153" target="_blank" rel="noopener">открыть файл в Figma ↗</a></p>
+</article>
+<article class="project" id="paws">
+  <div class="project-head"><div><span class="meta">Мобильное приложение · 10 экранов</span><h2>«Добрые лапы» — приют для животных</h2></div>
+  <div class="btn-row"><a class="btn" href="https://www.figma.com/proto/ltOcCjfdu8pVxkUfWw7B90/UI-UX?node-id=1-1651&amp;starting-point-node-id=1-1651&amp;scaling=scale-down" target="_blank" rel="noopener">Открыть прототип ↗</a> <button class="btn btn-secondary" type="button" data-modal="m-paws">Сценарий и детали</button></div></div>
+  <p>Приложение приюта: помогает найти питомца, сохранить понравившихся в избранное и отправить заявку на усыновление.</p>
+  <div class="embed" data-embed="https://www.figma.com/embed?embed_host=share&amp;url=https%3A%2F%2Fwww.figma.com%2Fproto%2FltOcCjfdu8pVxkUfWw7B90%2FUI-UX%3Fnode-id%3D1-1651%26starting-point-node-id%3D1-1651%26scaling%3Dscale-down">
+    <div class="embed-cover"><div><p>Интерактивный прототип можно запустить прямо здесь — экраны кликабельные.</p><button class="btn" type="button" data-load-embed>▶ Запустить прототип на странице</button></div></div>
+  </div>
+  <h3>Основные экраны</h3>
+  <ul class="screens"><li><b>Главная</b>поиск и категории</li><li><b>Профиль питомца</b>фото и характеристики</li><li><b>Избранное</b>сохранённые питомцы</li><li><b>Форма заявки</b>имя, почта, сообщение</li><li><b>Ещё</b>меню разделов</li><li><b>О нас</b>история и цифры</li><li><b>Правила</b>5 шагов усыновления</li><li><b>Частые вопросы</b>раскрывающиеся ответы</li><li><b>Поддержка</b>звонок и сообщение</li><li><b>Условия</b>фиксированная шапка</li></ul>
+  <p class="hint">Макет со всеми экранами: <a href="https://www.figma.com/design/ltOcCjfdu8pVxkUfWw7B90/UI-UX?node-id=1-1648" target="_blank" rel="noopener">открыть файл в Figma ↗</a></p>
+</article>
+<article class="project" id="library">
+  <div class="project-head"><div><span class="meta">Адаптивный сайт · десктоп и смартфон</span><h2>Электронная библиотека</h2></div>
+  <div class="btn-row"><a class="btn" href="https://www.figma.com/proto/ltOcCjfdu8pVxkUfWw7B90/UI-UX?node-id=1-3772&amp;starting-point-node-id=1-3772&amp;scaling=scale-down" target="_blank" rel="noopener">Открыть прототип ↗</a> <button class="btn btn-secondary" type="button" data-modal="m-library">Сценарий и детали</button></div></div>
+  <p>Публичная электронная библиотека: каталог книг с фильтрами и страница книги. Макет адаптирован под компьютер и смартфон.</p>
+  <div class="embed" data-embed="https://www.figma.com/embed?embed_host=share&amp;url=https%3A%2F%2Fwww.figma.com%2Fproto%2FltOcCjfdu8pVxkUfWw7B90%2FUI-UX%3Fnode-id%3D1-3772%26starting-point-node-id%3D1-3772%26scaling%3Dscale-down">
+    <div class="embed-cover"><div><p>Интерактивный прототип можно запустить прямо здесь — экраны кликабельные.</p><button class="btn" type="button" data-load-embed>▶ Запустить прототип на странице</button></div></div>
+  </div>
+  <h3>Основные экраны</h3>
+  <ul class="screens"><li><b>Главная — десктоп</b>каталог и фильтры</li><li><b>Книга — десктоп</b>описание и действия</li><li><b>Главная — смартфон</b>мобильная сетка</li><li><b>Книга — смартфон</b>мобильная версия</li><li><b>Меню-оверлей</b>навигация на телефоне</li><li><b>Фильтры</b>выпадающий список</li></ul>
+  <p class="hint">Макет со всеми экранами: <a href="https://www.figma.com/design/ltOcCjfdu8pVxkUfWw7B90/UI-UX?node-id=1-3534" target="_blank" rel="noopener">открыть файл в Figma ↗</a></p>
+</article>
+
+    <div class="pager"><a href="models.html"><span>← Назад</span>Работы в Blender</a><a class="next" href="ux.html"><span>Далее →</span>Принципы UX/UI</a></div>
+  </main>
+<div class="modal" id="m-sytno" role="dialog" aria-modal="true" aria-labelledby="m-sytno-t"><div class="modal-box">
+  <button class="modal-close" type="button" aria-label="Закрыть">×</button>
+  <h2 id="m-sytno-t">«Сытно» — доставка еды</h2>
+  <h3>Пользовательский сценарий</h3><p>Пользователь открывает главную → выбирает ресторан → открывает блюдо и выбирает размер порции → добавляет в корзину → оформляет заказ → видит подтверждение и отслеживает курьера на карте.</p>
+  <h3>Особенности</h3><p>Компоненты с состояниями (кнопка «по умолчанию / нажато», счётчик количества, выбор порции, активная категория), единая нижняя навигация.</p>
+  <h3>Применённые принципы UX/UI</h3><p>Единый стиль и компоненты, крупные кнопки действия, понятная навигация «назад», обратная связь после действия, логическая группировка информации. Подробнее — на странице <a href="ux.html">UX/UI</a>.</p>
+</div></div>
+<div class="modal" id="m-paws" role="dialog" aria-modal="true" aria-labelledby="m-paws-t"><div class="modal-box">
+  <button class="modal-close" type="button" aria-label="Закрыть">×</button>
+  <h2 id="m-paws-t">«Добрые лапы» — приют для животных</h2>
+  <h3>Пользовательский сценарий</h3><p>Пользователь ищет питомца на главной → открывает профиль Барсика → нажимает «Принять меня в свою семью» → заполняет короткую форму заявки и отправляет её.</p>
+  <h3>Особенности</h3><p>Прошёл путь от low-fi и mid-fi макетов через тестирование до hi-fi экранов и руководства по стилю; FAQ раскрывается по клику (компонент с вариантами).</p>
+  <h3>Применённые принципы UX/UI</h3><p>Единый стиль и компоненты, крупные кнопки действия, понятная навигация «назад», обратная связь после действия, логическая группировка информации. Подробнее — на странице <a href="ux.html">UX/UI</a>.</p>
+</div></div>
+<div class="modal" id="m-library" role="dialog" aria-modal="true" aria-labelledby="m-library-t"><div class="modal-box">
+  <button class="modal-close" type="button" aria-label="Закрыть">×</button>
+  <h2 id="m-library-t">Электронная библиотека</h2>
+  <h3>Пользовательский сценарий</h3><p>Посетитель открывает главную → фильтрует каталог по жанру → открывает страницу книги → на телефоне пользуется выпадающим меню.</p>
+  <h3>Особенности</h3><p>Своя библиотека компонентов (кнопки в 4 состояниях и 2 размерах), руководство по стилю, low-fi макеты и проверка доступности.</p>
+  <h3>Применённые принципы UX/UI</h3><p>Единый стиль и компоненты, крупные кнопки действия, понятная навигация «назад», обратная связь после действия, логическая группировка информации. Подробнее — на странице <a href="ux.html">UX/UI</a>.</p>
+</div></div>
+  <footer class="site-footer">
+    <p class="footer-word" aria-hidden="true">HIRO</p>
+    <div class="footer-inner">
+      <div><b>Базарбай Ислам</b>, псевдоним hiro<br>Группа WD-2-135. Учебный проект — сайт-портфолио по практике ИСА ПТК, 2026</div>
+      <div class="footer-links"><a href="works.html">Учебные работы</a><a href="feedback.html">Оставить отзыв</a><a href="admin.html">Вход для владельца</a></div>
+    </div>
+  </footer>
+  <script src="js/works-data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/figma.js"></script>
+  <script src="js/scene3d.js"></script>
+</body>
+</html>

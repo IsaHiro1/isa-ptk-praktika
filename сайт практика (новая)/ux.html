@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Восемь UX/UI-принципов и примеры их применения в портфолио и прототипах.">
+  <title>Принципы UX/UI — hiro, портфолио Базарбая Ислама</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/hiro.css">
+  <link rel="stylesheet" href="css/polish.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+  <script src="js/theme.js"></script>
+</head>
+<body data-section="ux">
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#content">Перейти к содержимому</a>
+  <header class="header">
+    <div class="header-inner">
+      <a class="logo" href="index.html" aria-label="hiro — на главную"><span class="logo-mark" aria-hidden="true">h</span><span class="logo-text">hiro<small>Базарбай Ислам</small></span></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainNav">Меню</button>
+      <nav class="nav" id="mainNav" aria-label="Разделы сайта"><a href="index.html">Главная</a><a href="works.html">Учебные работы</a><a href="models.html">Blender</a><a href="figma.html">Figma</a><a href="ux.html" class="active" aria-current="page">UX/UI</a><a href="tech.html">HTML, CSS, JS</a><a href="feedback.html">Отзывы</a></nav>
+      <div class="header-actions">
+        <button class="search-btn" type="button" aria-label="Поиск по сайту" title="Поиск по сайту (Ctrl+K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>Поиск</span><kbd>Ctrl K</kbd></button>
+        <button class="fx-btn" type="button" aria-pressed="true" aria-label="3D-графика">3D</button>
+        <button class="theme-btn" type="button" aria-label="Сменить тему">☾</button>
+      </div>
+    </div>
+  </header>
+  <div class="hero"><div class="hero-inner">
+    <span class="step">Дизайн интерфейсов</span>
+    <h1>Принципы UX/UI в моих работах</h1>
+    <p>Для каждого принципа — зачем он нужен и как именно я применил его на этом сайте и в прототипах Figma. Нажмите на принцип, чтобы раскрыть пояснение.</p>
+  </div></div>
+  <main class="page" id="content">
+    <p><button class="btn btn-secondary" type="button" data-toggle-all>Раскрыть всё</button></p>
+    <div class="accordion">
+<div class="acc-item"><button class="acc-btn" type="button" aria-expanded="true" aria-controls="p0">Визуальная иерархия</button>
+<div class="acc-body" id="p0"><p><b>Зачем:</b> Помогает за секунды понять, что на странице главное, а что второстепенное.</p><p><b>Как применил:</b> На главной сайта самый крупный текст — моё имя, ниже подзаголовок и одна яркая кнопка «Смотреть работы». В «Сытно» цена и кнопка «В корзину» крупнее описания блюда.</p>
+<div class="demo-row"><div class="demo-good"><b>✓ Так</b>Заголовок 32 px, текст 16 px, главная кнопка — залитая</div><div class="demo-bad"><b>✗ Не так</b>Всё одного размера и цвета — непонятно, куда смотреть</div></div></div></div>
+<div class="acc-item"><button class="acc-btn" type="button" aria-expanded="false" aria-controls="p1">Контрастность</button>
+<div class="acc-body" id="p1" hidden><p><b>Зачем:</b> Текст должен легко читаться при любом освещении и для людей со слабым зрением.</p><p><b>Как применил:</b> Тёмный текст #1c2433 на светлом фоне и светлый #e4e9f1 на тёмном; белые надписи только на насыщенном синем. В «Добрых лапах» кнопка действия — яркая на светлом фоне.</p>
+<div class="demo-row"><div class="demo-good"><b>✓ Так</b>Тёмный текст на светлом фоне</div><div class="demo-bad"><b>✗ Не так</b>Серый текст на сером фоне</div></div></div></div>
+<div class="acc-item"><button class="acc-btn" type="button" aria-expanded="false" aria-controls="p2">Единообразие элементов</button>
+<div class="acc-body" id="p2" hidden><p><b>Зачем:</b> Одинаковые элементы ведут себя одинаково — пользователю не нужно переучиваться.</p><p><b>Как применил:</b> Все страницы сайта используют одни и те же шапку, карточки, кнопки и подвал из одного файла style.css. В Figma экраны собраны из компонентов с вариантами состояний.</p>
+<div class="demo-row"><div class="demo-good"><b>✓ Так</b>Одна форма кнопки на всём сайте</div><div class="demo-bad"><b>✗ Не так</b>Каждая кнопка нарисована по-своему</div></div></div></div>
+<div class="acc-item"><button class="acc-btn" type="button" aria-expanded="false" aria-controls="p3">Удобная навигация</button>
+<div class="acc-body" id="p3" hidden><p><b>Зачем:</b> Пользователь всегда знает, где он находится и как вернуться.</p><p><b>Как применил:</b> Активный пункт меню подсвечен, у работ есть оглавление, кнопки «предыдущая / следующая работа» и фильтры по разделам. В прототипах на каждом вложенном экране есть кнопка «назад».</p>
+<div class="demo-row"><div class="demo-good"><b>✓ Так</b>Подсвечен текущий раздел, есть путь назад</div><div class="demo-bad"><b>✗ Не так</b>Тупиковые страницы без меню</div></div></div></div>
+<div class="acc-item"><button class="acc-btn" type="button" aria-expanded="false" aria-controls="p4">Читаемость текста</button>
+<div class="acc-body" id="p4" hidden><p><b>Зачем:</b> Длинные учебные материалы должны читаться без усталости.</p><p><b>Как применил:</b> Размер текста 16 px, межстрочный интервал 1.6, ширина колонки ограничена, большие ответы разбиты на таблицы, списки и блоки с заголовками.</p>
+<div class="demo-row"><div class="demo-good"><b>✓ Так</b>Короткие абзацы и списки</div><div class="demo-bad"><b>✗ Не так</b>Сплошная «простыня» мелкого текста</div></div></div></div>
+<div class="acc-item"><button class="acc-btn" type="button" aria-expanded="false" aria-controls="p5">Обратная связь при взаимодействии</button>
+<div class="acc-body" id="p5" hidden><p><b>Зачем:</b> Человек должен видеть, что его действие сработало или почему не сработало.</p><p><b>Как применил:</b> Форма отзыва подсвечивает ошибку под конкретным полем и показывает сообщение об успехе; кнопка на время сохранения меняет текст на «Сохраняю…». В «Сытно» есть экран «Заказ подтверждён».</p>
+<div class="demo-row"><div class="demo-good"><b>✓ Так</b>«Отзыв сохранён» или понятная ошибка</div><div class="demo-bad"><b>✗ Не так</b>Нажал — и ничего не произошло</div></div></div></div>
+<div class="acc-item"><button class="acc-btn" type="button" aria-expanded="false" aria-controls="p6">Адаптивность интерфейса</button>
+<div class="acc-body" id="p6" hidden><p><b>Зачем:</b> Сайт и приложения открывают с разных устройств.</p><p><b>Как применил:</b> Сетки на CSS Grid и Flexbox перестраиваются в одну колонку, меню на телефоне прячется под кнопку, таблицы прокручиваются внутри блока. Электронная библиотека нарисована в десктопной и мобильной версиях.</p>
+<div class="demo-row"><div class="demo-good"><b>✓ Так</b>Одна колонка и меню-кнопка на телефоне</div><div class="demo-bad"><b>✗ Не так</b>Горизонтальная прокрутка всей страницы</div></div></div></div>
+<div class="acc-item"><button class="acc-btn" type="button" aria-expanded="false" aria-controls="p7">Логическая группировка информации</button>
+<div class="acc-body" id="p7" hidden><p><b>Зачем:</b> Связанные вещи рядом — так информацию проще найти и запомнить.</p><p><b>Как применил:</b> Учебные работы разложены по темам: безопасность, оборудование, ОС и программы, информационная безопасность. В форме отзыва поля «о себе» и «об отзыве» идут отдельными группами.</p>
+<div class="demo-row"><div class="demo-good"><b>✓ Так</b>Работы сгруппированы по темам</div><div class="demo-bad"><b>✗ Не так</b>Все задания одним списком по датам</div></div></div></div>
+    </div>
+    <div class="pager"><a href="figma.html"><span>← Назад</span>Прототипы в Figma</a><a class="next" href="tech.html"><span>Далее →</span>HTML, CSS и JavaScript</a></div>
+  </main>
+  <footer class="site-footer">
+    <p class="footer-word" aria-hidden="true">HIRO</p>
+    <div class="footer-inner">
+      <div><b>Базарбай Ислам</b>, псевдоним hiro<br>Группа WD-2-135. Учебный проект — сайт-портфолио по практике ИСА ПТК, 2026</div>
+      <div class="footer-links"><a href="works.html">Учебные работы</a><a href="feedback.html">Оставить отзыв</a><a href="admin.html">Вход для владельца</a></div>
+    </div>
+  </footer>
+  <script src="js/works-data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/scene3d.js"></script>
+</body>
+</html>

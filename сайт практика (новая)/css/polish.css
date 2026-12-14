@@ -1,0 +1,191 @@
+/* ==========================================================================
+   hiro · polish — последний слой стилей (подключается после hiro.css)
+   «Тихая хром-студия»: тот же тёмный хром, но один главный эффект на страницу,
+   читаемые заголовки, минимум 13 px, понятный фокус и спокойная анимация.
+   ========================================================================== */
+
+:root {
+  /* Шкала отступов (кратно 4) */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px;
+  /* Радиусы: поля и чипы · карточки · крупные панели · таблетки */
+  --r-sm: 8px; --r: 14px; --r-lg: 26px; --r-pill: 999px;
+  /* Анимация: быстрые и тихие кривые */
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+  --ease-in-out: cubic-bezier(.77, 0, .175, 1);
+  --t-press: 140ms;
+  --t-ui: 180ms;
+  --t-enter: 240ms;
+  /* Приглушённый текст чуть контрастнее */
+  --mute: rgba(226, 231, 244, .74);
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --mute: rgba(14, 18, 32, .74);
+  color-scheme: light;
+}
+
+/* ---------- Типографика ---------- */
+body { font-size: 17px; line-height: 1.6; }
+h1, h2, h3, .section-title, .index-name { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+
+/* Широкий Unbounded — только для крупных заголовков; длинные заголовки разделов на Onest */
+.layout main h2, .block h2, .page h2:not(.section-title) {
+  font-family: var(--f-b);
+  font-weight: 700;
+  font-size: clamp(22px, 2.4vw, 28px);
+  line-height: 1.25;
+  letter-spacing: -.01em;
+  text-transform: none;
+}
+.layout main h3, .block h3, .page h3, .panel h3, .card h3, .review h3, .code-card h3 {
+  font-family: var(--f-b);
+  font-weight: 650;
+  letter-spacing: -.005em;
+  text-transform: none;
+}
+.block h3, .layout main h3 { font-size: 20px; line-height: 1.3; }
+.hero h1 { max-width: 22ch; }
+.block { scroll-margin-top: 96px; }
+
+/* Мелкий текст интерфейса — не меньше 13 px */
+.fx-btn { font-size: 13px; }
+.search-btn kbd { font-size: 12px; }
+.btn-small, button.btn-small { font-size: 13px; }
+.stamp { font-size: 12px; }
+.logo-text small { font-size: 13px; }
+.toc b, th { font-size: 13px; }
+
+/* Цифры в счётчиках и таблицах ровные */
+.number b, td, .counter-line { font-variant-numeric: tabular-nums; }
+
+/* ---------- Таблицы: «зебра» и прокрутка на телефоне ---------- */
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+.table-wrap table { min-width: 560px; }
+tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--chalk) 3%, transparent); }
+td { overflow-wrap: anywhere; }
+
+/* ---------- Фокус ---------- */
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
+input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 1px;
+  border-color: var(--acc);
+}
+.skip-link:focus-visible { outline-offset: 0; }
+
+/* Нативный select в тёмной теме Windows */
+select { background-color: var(--ink-2); color: var(--chalk); }
+select option { background-color: var(--deep, #0c0e18); color: var(--chalk); }
+
+/* ---------- Нажатие и наведение (по Эмилю Ковальски) ---------- */
+button, .btn, .btn-ghost, .btn-secondary, .btn-light, .chip, .nav a, .quick-grid a, .video-toggle {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn, button.btn, .btn-ghost, .btn-secondary, .btn-light, .chip, .search-btn, .fx-btn, .theme-btn, .menu-btn, .video-toggle {
+  transition: transform var(--t-press) var(--ease-out), background-color var(--t-ui) ease, border-color var(--t-ui) ease, color var(--t-ui) ease;
+}
+.btn:active, button.btn:active, .btn-ghost:active, .btn-secondary:active, .btn-light:active,
+.chip:active, .search-btn:active, .fx-btn:active, .theme-btn:active, .menu-btn:active, .video-toggle:active {
+  transform: scale(.97);
+}
+/* Сдвиги при наведении — только там, где есть мышь */
+@media not ((hover: hover) and (pointer: fine)) {
+  .index-list a:hover { padding-left: 0; }
+  .insp-open:hover img { transform: none; }
+}
+
+/* Прокрутка-история: переходы глав короче */
+.chapter { transition: opacity var(--t-enter) var(--ease-out), transform 320ms var(--ease-out); }
+.chapter.is-active { transition-delay: 60ms; }
+/* Появление блоков при прокрутке — короче и ближе */
+.js-reveal .reveal { transform: translateY(10px); transition: opacity 320ms var(--ease-out), transform 320ms var(--ease-out); }
+
+/* ---------- Быстрый доступ к работам на главной ---------- */
+.quick {
+  position: relative;
+  z-index: 2;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: var(--s-8) var(--pad, 24px) var(--s-7);
+}
+.quick-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s-3) var(--s-5); margin-bottom: var(--s-5); }
+.quick-head h2 { font: 700 clamp(26px, 3.2vw, 40px)/1.1 var(--f-d); letter-spacing: -.03em; margin: 0; }
+.quick-all { color: var(--acc); font-weight: 600; text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--acc) 45%, transparent); padding-bottom: 2px; }
+.quick-all:hover { border-bottom-color: var(--acc); }
+.quick-grid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: var(--s-3);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  counter-reset: quick;
+}
+.quick-grid li { counter-increment: quick; min-width: 0; }
+.quick-grid a {
+  position: relative;
+  display: flex; flex-direction: column; gap: var(--s-2);
+  height: 100%;
+  padding: var(--s-5) var(--s-5) var(--s-5) var(--s-5);
+  border: 1px solid var(--glass-line, var(--line));
+  border-radius: var(--r);
+  background: var(--glass, var(--ink-2));
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  color: var(--chalk);
+  text-decoration: none;
+  transition: border-color var(--t-ui) ease, background-color var(--t-ui) ease, transform var(--t-press) var(--ease-out);
+}
+.quick-grid a::before {
+  content: counter(quick, decimal-leading-zero);
+  position: absolute; top: var(--s-5); right: var(--s-5);
+  font: 500 13px/1 var(--f-m); color: var(--mute);
+}
+.quick-grid a:active { transform: scale(.98); }
+.quick-topic { font-size: 13px; font-weight: 600; letter-spacing: .02em; color: var(--acc); padding-right: var(--s-7); }
+.quick-title { font: 650 19px/1.3 var(--f-b); }
+@media (hover: hover) and (pointer: fine) {
+  .quick-grid a:hover { border-color: color-mix(in srgb, var(--acc) 55%, transparent); background: color-mix(in srgb, var(--acc) 6%, var(--glass, var(--ink-2))); }
+}
+
+/* ---------- Подпись автора у артов ---------- */
+.insp-credit { margin-top: var(--s-3); font-size: 13px; color: var(--mute); }
+.insp-credit a { color: inherit; }
+
+/* ---------- Кнопка паузы фонового видео ---------- */
+.hero { position: relative; }
+.video-toggle {
+  position: absolute; right: var(--pad, 24px); bottom: var(--s-4); z-index: 3;
+  min-height: 36px; padding: 0 var(--s-4);
+  border: 1px solid var(--glass-line, var(--line)); border-radius: var(--r-pill);
+  background: var(--glass, rgba(16, 19, 32, .62));
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  color: var(--chalk); font: 600 13px/1 var(--f-b); cursor: pointer;
+}
+.video-toggle[aria-pressed="true"] { color: var(--acc); }
+
+/* ---------- Безопасные зоны и переполнение ---------- */
+.header-inner { padding-left: max(var(--pad, 24px), env(safe-area-inset-left)); padding-right: max(var(--pad, 24px), env(safe-area-inset-right)); }
+.site-footer { padding-bottom: max(var(--s-5), env(safe-area-inset-bottom)); }
+body { overflow-x: clip; }
+img, video { max-width: 100%; height: auto; }
+.hero-bg video { height: 100%; }
+
+/* ---------- Узкие экраны (от 360 px) ---------- */
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .quick { padding-top: var(--s-7); padding-bottom: var(--s-6); }
+  .quick-grid a { padding: var(--s-4); }
+  .quick-grid a::before { top: var(--s-4); right: var(--s-4); }
+  .quick-title { font-size: 17px; }
+  .search-btn kbd { display: none; }
+  /* Слово HIRO на телефоне — над именем, а не поверх него */
+  .hiro-hero { display: flex; flex-direction: column; justify-content: flex-end; gap: var(--s-5); }
+  .hiro-fallback { position: relative; inset: auto; padding: 0; place-items: start; font-size: clamp(88px, 30vw, 140px); }
+}
+
+/* ---------- Меньше движения ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .chapter { transition: opacity 150ms ease; }
+  .js-reveal .reveal, .quick-grid a { transition: opacity 150ms ease; transform: none; }
+  .btn:active, .chip:active, .quick-grid a:active, .video-toggle:active { transform: none; }
+}

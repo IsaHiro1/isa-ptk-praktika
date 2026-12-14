@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="hiro — портфолио Базарбая Ислама: результаты практики, 3D-модели в Blender, прототипы Figma и сайт с собственной базой данных.">
+  <meta name="theme-color" content="#06070d">
+  <title>hiro — Базарбай Ислам, портфолио</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/hiro.css">
+  <link rel="stylesheet" href="css/polish.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+  <script src="js/theme.js"></script>
+</head>
+<body data-section="home">
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#content">Перейти к содержимому</a>
+  <div class="stage" id="stage" aria-hidden="true"></div>
+
+  <header class="header">
+    <div class="header-inner">
+      <a class="logo" href="index.html" aria-label="hiro — на главную"><span class="logo-mark" aria-hidden="true">h</span><span class="logo-text">hiro<small>Базарбай Ислам</small></span></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainNav">Меню</button>
+      <nav class="nav" id="mainNav" aria-label="Разделы сайта"><a href="index.html" class="active" aria-current="page">Главная</a><a href="works.html">Учебные работы</a><a href="models.html">Blender</a><a href="figma.html">Figma</a><a href="ux.html">UX/UI</a><a href="tech.html">HTML, CSS, JS</a><a href="feedback.html">Отзывы</a></nav>
+      <div class="header-actions">
+        <button class="search-btn" type="button" aria-label="Поиск по сайту" title="Поиск по сайту (Ctrl+K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>Поиск</span><kbd>Ctrl K</kbd></button>
+        <button class="fx-btn" type="button" aria-pressed="true" aria-label="3D-графика">3D</button>
+        <button class="theme-btn" type="button" aria-label="Сменить тему">☾</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Приветственный блок: объёмное слово HIRO рисуется в 3D за текстом -->
+  <section class="hiro-hero" data-light="#50dcff" aria-labelledby="welcomeTitle">
+    <p class="hiro-fallback" aria-hidden="true">HIRO</p>
+    <div class="hiro-hero-inner">
+      <h1 id="welcomeTitle"><span class="sr-only">hiro — </span>Базарбай Ислам</h1>
+      <div class="hiro-hero-side">
+        <p class="lead">Студент группы WD-2-135, учусь на веб-разработчика. Делаю сайты, интерфейсы и 3D-модели, а ещё умею собрать, настроить и защитить компьютер.</p>
+        <p class="hiro-purpose">Это портфолио собирает в одном месте всё, что я сделал за практику: учебные работы по темам, модели из Blender, прототипы из Figma и сам сайт с базой отзывов.</p>
+        <div class="btn-row">
+          <a class="btn" href="works.html">Смотреть работы</a>
+          <a class="btn-ghost" href="#story">Как устроено портфолио</a>
+        </div>
+      </div>
+    </div>
+    <a class="scroll-cue" href="#story" aria-label="Прокрутить к разделам портфолио"><span></span></a>
+  </section>
+
+
+  <main id="content">
+    <!-- Быстрый доступ: шесть учебных работ сразу под первым экраном -->
+    <section class="quick" aria-labelledby="quickTitle">
+      <div class="quick-head">
+        <h2 id="quickTitle">Учебные работы практики</h2>
+        <a class="quick-all" href="works.html">Весь каталог с поиском</a>
+      </div>
+      <ol class="quick-grid">
+        <li><a href="safety.html"><span class="quick-topic">Охрана труда</span><span class="quick-title">Безопасная работа с компьютером и периферией</span></a></li>
+        <li><a href="diagnostics.html"><span class="quick-topic">Оборудование</span><span class="quick-title">Диагностика ноутбука и проверка периферии</span></a></li>
+        <li><a href="maintenance.html"><span class="quick-topic">Оборудование</span><span class="quick-title">Обслуживание и ремонт персонального компьютера</span></a></li>
+        <li><a href="os.html"><span class="quick-topic">ОС и программы</span><span class="quick-title">Установка и настройка операционных систем</span></a></li>
+        <li><a href="software.html"><span class="quick-topic">ОС и программы</span><span class="quick-title">Прикладные программы и антивирусная защита</span></a></li>
+        <li><a href="security.html"><span class="quick-topic">Безопасность</span><span class="quick-title">Защита информации и резервное копирование</span></a></li>
+      </ol>
+    </section>
+
+    <!-- Скролл-история: 3D-кристалл в центре поворачивается, свет меняется по главам -->
+    <section class="story" id="story" aria-label="Что есть в портфолио" data-light="#50dcff" style="--chapter:#50dcff">
+      <div class="story-sticky">
+        <div class="story-glow" aria-hidden="true"></div>
+        <div class="story-text">
+          <article class="chapter is-active" data-light="#50dcff">
+            <p class="chapter-count">Глава 1 из 4</p>
+            <h2>Учебные работы</h2>
+            <p>Шесть работ за две недели практики: охрана труда, диагностика и обслуживание ПК, операционные системы, программы и защита информации. Таблицы, алгоритмы, скриншоты — по темам, без дат и номеров.</p>
+            <a class="chapter-link" href="works.html">Открыть каталог</a>
+          </article>
+          <article class="chapter" data-light="#ffb547" inert>
+            <p class="chapter-count">Глава 2 из 4</p>
+            <h2>Модели в Blender</h2>
+            <p>Робот со светящимися глазами, домик с деревом и ракета. Для каждой модели — инструменты, этапы создания и рендер, а сами .blend-файлы можно скачать.</p>
+            <a class="chapter-link" href="models.html">Смотреть модели</a>
+          </article>
+          <article class="chapter" data-light="#ff3d5a" inert>
+            <p class="chapter-count">Глава 3 из 4</p>
+            <h2>Прототипы в Figma</h2>
+            <p>Доставка еды «Сытно», приют «Добрые лапы» и электронная библиотека. В каждом — связанные экраны, кликабельные кнопки и переходы, которые можно пройти прямо на сайте.</p>
+            <a class="chapter-link" href="figma.html">Открыть прототипы</a>
+          </article>
+          <article class="chapter" data-light="#8a6cff" inert>
+            <p class="chapter-count">Глава 4 из 4</p>
+            <h2>Код и база данных</h2>
+            <p>Этот сайт я сверстал сам: HTML, CSS и JavaScript, 3D на Three.js, поиск по всему сайту и форма отзывов с базой данных, проверкой полей и панелью владельца.</p>
+            <a class="chapter-link" href="tech.html">Как это сделано</a>
+          </article>
+        </div>
+        <nav class="story-dots" aria-label="Главы">
+          <button type="button" aria-label="Глава 1: учебные работы"></button>
+          <button type="button" aria-label="Глава 2: модели в Blender"></button>
+          <button type="button" aria-label="Глава 3: прототипы в Figma"></button>
+          <button type="button" aria-label="Глава 4: код и база данных"></button>
+        </nav>
+        <div class="story-bar" aria-hidden="true"><span></span></div>
+      </div>
+    </section>
+
+    <section class="numbers" data-light="#50dcff" aria-labelledby="statsTitle">
+      <h2 class="sr-only" id="statsTitle">Портфолио в цифрах</h2>
+      <div class="numbers-grid">
+        <div class="number"><b data-count="works">6</b><span>учебных работ по компьютерам и защите информации</span></div>
+        <div class="number"><b data-count="groups">6</b><span>тематических разделов в каталоге</span></div>
+        <div class="number"><b data-count="models">3</b><span>3D-модели, сделанные в Blender</span></div>
+        <div class="number"><b data-count="prototypes">3</b><span>интерактивных прототипа в Figma</span></div>
+      </div>
+    </section>
+
+    <section class="about" data-light="#ffb547" aria-labelledby="aboutTitle">
+      <div class="about-head">
+        <h2 class="section-title" id="aboutTitle">Обо мне</h2>
+        <p class="about-quote">Меня зовут Ислам, в сети я hiro. Мне нравится, когда сайт не просто показывает информацию, а ощущается — как предмет, который можно повертеть в руках.</p>
+      </div>
+      <div class="about-grid">
+        <article class="panel">
+          <h3>Кто я</h3>
+          <p>Студент группы WD-2-135. Учусь создавать сайты и интерфейсы и разбираюсь в устройстве компьютера. Больше всего меня увлекают 3D-графика, анимация и дизайн приложений — поэтому в портфолио есть и модели, и прототипы, и 3D прямо в браузере.</p>
+        </article>
+        <article class="panel">
+          <h3>Что умею после практики</h3>
+          <ul>
+            <li>диагностировать и обслуживать ПК и периферию;</li>
+            <li>устанавливать и настраивать операционные системы;</li>
+            <li>защищать данные и делать резервные копии;</li>
+            <li>моделировать в Blender и проектировать в Figma;</li>
+            <li>верстать на HTML и CSS, писать на JavaScript.</li>
+          </ul>
+        </article>
+        <article class="panel">
+          <h3>Зачем это портфолио</h3>
+          <p>Чтобы преподаватель и любой посетитель быстро нашли работу по нужной теме: посмотрели таблицы, схемы и модели, прошли прототипы и оставили отзыв. Для быстрого поиска нажмите <kbd>Ctrl</kbd> + <kbd>K</kbd>.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="index" data-light="#ff3d5a" aria-labelledby="sectionsTitle">
+      <h2 class="section-title" id="sectionsTitle">Разделы сайта</h2>
+      <ul class="index-list">
+        <li><a href="works.html" data-img="img/05-10-image3.png"><span class="index-name">Учебные работы</span><span class="index-desc">Охрана труда, оборудование, ОС и программы, информационная безопасность — с поиском и фильтрами</span></a></li>
+        <li><a href="models.html" data-img="img/3d-robot.jpg"><span class="index-name">Blender</span><span class="index-desc">Робот, домик с деревом и ракета: инструменты, этапы и рендеры</span></a></li>
+        <li><a href="figma.html" data-img="img/3d-house.jpg"><span class="index-name">Figma</span><span class="index-desc">Три прототипа с кликабельными переходами между экранами</span></a></li>
+        <li><a href="ux.html" data-img="img/05-10-image1.png"><span class="index-name">UX/UI</span><span class="index-desc">Восемь принципов и то, как я применил их в своих работах</span></a></li>
+        <li><a href="tech.html" data-img="img/05-10-image2.png"><span class="index-name">HTML, CSS, JS</span><span class="index-desc">Элементы, свойства и функции, которые работают на этом сайте</span></a></li>
+        <li><a href="feedback.html" data-img="img/3d-rocket.jpg"><span class="index-name">Отзывы</span><span class="index-desc">Форма с проверкой данных, база данных, поиск, сортировка и средняя оценка</span></a></li>
+      </ul>
+      <div class="index-preview" aria-hidden="true"><img alt=""></div>
+    </section>
+
+    <!-- Вдохновение: каждый арт отдельно; по нажатию картинка раскрывается на весь экран, текст появляется по словам -->
+    <section class="insp" data-light="#8a6cff" aria-labelledby="inspTitle">
+      <div class="insp-head">
+        <h2 class="section-title" id="inspTitle">Что меня вдохновляет</h2>
+        <p>Арты, которые задают настроение моим работам. Это работы других художников, не мои — автор указан под каждой картинкой. Нажмите на картинку — откроется история о ней.</p>
+      </div>
+      <ul class="insp-list">
+        <li class="insp-scene is-left">
+          <button class="insp-open" type="button" aria-haspopup="dialog" aria-label="Открыть «Your ego will cause your downfall» с описанием">
+            <img src="img/insp-ego.jpg" width="735" height="758" loading="lazy" alt="Арт: парень в красной форме прикрывает рот рукой, за плечом — скелет со скрипкой">
+            <span class="insp-hint" aria-hidden="true">Нажмите</span>
+          </button>
+          <div class="insp-caption">
+            <h3>Your ego will cause your downfall</h3>
+            <p class="insp-text">Тёмная картина и один красный акцент. Мне нравится, как старая живопись со скелетом смешана с аниме: два разных стиля, а настроение одно — тревожное и красивое.</p>
+            <p class="insp-credit">Автор арта: [ЗАПОЛНИТЬ — имя художника и ссылка на оригинал]</p>
+          </div>
+        </li>
+        <li class="insp-scene is-right">
+          <button class="insp-open" type="button" aria-haspopup="dialog" aria-label="Открыть «Vivien Hugo» с описанием">
+            <img src="img/insp-hugo.jpg" width="736" height="414" loading="lazy" alt="Арт в золотых и чёрных тонах: футболист в движении, шестерёнки и шахматная доска">
+            <span class="insp-hint" aria-hidden="true">Нажмите</span>
+          </button>
+          <div class="insp-caption">
+            <h3>Vivien Hugo</h3>
+            <p class="insp-text">Золото на чёрном, шестерёнки, шахматы и надписи — арт собран как афиша. Отсюда я беру идею слоёв: фон, герой и типографика живут вместе и не мешают друг другу.</p>
+            <p class="insp-credit">Автор арта: [ЗАПОЛНИТЬ — имя художника и ссылка на оригинал]</p>
+          </div>
+        </li>
+        <li class="insp-scene is-left">
+          <button class="insp-open" type="button" aria-haspopup="dialog" aria-label="Открыть «Синий ликорис» с описанием">
+            <img src="img/insp-blue-lily.jpg" width="736" height="602" loading="lazy" alt="Арт: белый портрет с голубым ликорисом на месте глаза">
+            <span class="insp-hint" aria-hidden="true">Нажмите</span>
+          </button>
+          <div class="insp-caption">
+            <h3>Синий ликорис</h3>
+            <p class="insp-text">Почти белая картинка и одно голубое пятно. Лучший пример того, как одним цветом можно притянуть взгляд — так я выделяю главное на своих страницах.</p>
+            <p class="insp-credit">Автор арта: [ЗАПОЛНИТЬ — имя художника и ссылка на оригинал]</p>
+          </div>
+        </li>
+        <li class="insp-scene is-right">
+          <button class="insp-open" type="button" aria-haspopup="dialog" aria-label="Открыть «Хигурума» с описанием">
+            <img src="img/insp-higuruma.jpg" width="735" height="410" loading="lazy" alt="Арт в красных тонах: парень закрывает лицо руками на фоне строк кода">
+            <span class="insp-hint" aria-hidden="true">Нажмите</span>
+          </button>
+          <div class="insp-caption">
+            <h3>Хигурума</h3>
+            <p class="insp-text">Красный экран, строки кода и тихая паника. Смешно и знакомо каждому, кто полчаса искал ошибку, а это была одна пропущенная скобка.</p>
+            <p class="insp-credit">Автор арта: [ЗАПОЛНИТЬ — имя художника и ссылка на оригинал]</p>
+          </div>
+        </li>
+        <li class="insp-scene is-left">
+          <button class="insp-open" type="button" aria-haspopup="dialog" aria-label="Открыть «Ликорисы» с описанием">
+            <img src="img/insp-lilies.jpg" width="736" height="421" loading="lazy" alt="Арт: белые паучьи лилии на чёрном фоне">
+            <span class="insp-hint" aria-hidden="true">Нажмите</span>
+          </button>
+          <div class="insp-caption">
+            <h3>Ликорисы</h3>
+            <p class="insp-text">Тонкие белые линии на чёрном фоне. Спокойный графичный арт — с него начался тёмный стиль этого сайта.</p>
+            <p class="insp-credit">Автор арта: [ЗАПОЛНИТЬ — имя художника и ссылка на оригинал]</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-light="#8a6cff">
+    <p class="footer-word" aria-hidden="true">HIRO</p>
+    <div class="footer-inner">
+      <div><b>Базарбай Ислам</b>, псевдоним hiro<br>Группа WD-2-135. Учебный проект — сайт-портфолио по практике ИСА ПТК, 2026</div>
+      <div class="footer-links"><a href="works.html">Учебные работы</a><a href="feedback.html">Оставить отзыв</a><a href="admin.html">Вход для владельца</a></div>
+    </div>
+  </footer>
+
+  <script src="js/works-data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/scene3d.js"></script>
+</body>
+</html>

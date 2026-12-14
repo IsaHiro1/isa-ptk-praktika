@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Управление отзывами: просмотр, добавление, редактирование и удаление.">
+  <title>Панель владельца — hiro, портфолио Базарбая Ислама</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/hiro.css">
+  <link rel="stylesheet" href="css/polish.css">
+  <script src="js/theme.js"></script>
+</head>
+<body data-section="admin">
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#content">Перейти к содержимому</a>
+  <header class="header">
+    <div class="header-inner">
+      <a class="logo" href="index.html" aria-label="hiro — на главную"><span class="logo-mark" aria-hidden="true">h</span><span class="logo-text">hiro<small>Базарбай Ислам</small></span></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainNav">Меню</button>
+      <nav class="nav" id="mainNav" aria-label="Разделы сайта"><a href="index.html">Главная</a><a href="works.html">Учебные работы</a><a href="models.html">Blender</a><a href="figma.html">Figma</a><a href="ux.html">UX/UI</a><a href="tech.html">HTML, CSS, JS</a><a href="feedback.html">Отзывы</a></nav>
+      <div class="header-actions">
+        <button class="search-btn" type="button" aria-label="Поиск по сайту" title="Поиск по сайту (Ctrl+K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>Поиск</span><kbd>Ctrl K</kbd></button>
+        
+        <button class="theme-btn" type="button" aria-label="Сменить тему">☾</button>
+      </div>
+    </div>
+  </header>
+  <div class="hero"><div class="hero-inner">
+    <span class="step">Только для автора сайта</span>
+    <h1>Панель владельца</h1>
+    <p>Просмотр всех сохранённых записей, добавление, редактирование, скрытие и удаление. Посторонние без входа сюда не попадут.</p>
+  </div></div>
+  <main class="page" id="content">
+    <section class="panel" id="loginBox" style="max-width:440px">
+      <h2 style="margin-top:0">Вход</h2>
+      <p class="hint">Режим базы: <span class="mode-badge" id="adminMode"></span></p>
+      <form id="loginForm">
+        <div class="field" id="emailField"><label for="loginEmail">E-mail владельца</label><input type="email" id="loginEmail" name="email" autocomplete="username" required></div>
+        <div class="field"><label for="loginPassword">Пароль</label><input type="password" id="loginPassword" name="password" autocomplete="current-password" required></div>
+        <button class="btn" type="submit">Войти</button>
+        <div class="alert" id="loginResult" role="alert"></div>
+      </form>
+    </section>
+
+    <section id="adminPanel" class="hidden">
+      <div class="toolbar">
+        <label class="sr-only" for="adminSearch">Поиск</label>
+        <input type="search" id="adminSearch" placeholder="Поиск по имени, e-mail, работе или тексту">
+        <button class="btn btn-small" type="button" id="addBtn">+ Добавить запись</button>
+        <button class="btn btn-secondary btn-small" type="button" id="reloadBtn">Обновить</button>
+        <button class="btn btn-secondary btn-small" type="button" id="logoutBtn">Выйти</button>
+      </div>
+      <p class="counter-line" id="adminCount"></p>
+      <div class="alert" id="adminStatus" role="status" aria-live="polite"></div>
+      <div class="table-wrap"><table class="admin-table"><thead><tr><th>Дата</th><th>Имя</th><th>E-mail</th><th>Работа</th><th>Оценка</th><th>Статус</th><th>Действия</th></tr></thead><tbody id="adminRows"></tbody></table></div>
+    </section>
+  </main>
+
+  <div class="modal" id="editModal" role="dialog" aria-modal="true" aria-labelledby="editTitle"><div class="modal-box">
+    <button class="modal-close" type="button" aria-label="Закрыть">×</button>
+    <h2 id="editTitle" style="margin-top:0">Запись</h2>
+    <form id="editForm" novalidate>
+      <div class="form-grid">
+        <div class="field" data-field="name"><label for="eName">Имя <span class="req">*</span></label><input type="text" id="eName" name="name" maxlength="60"><div class="field-error"></div></div>
+        <div class="field" data-field="city"><label for="eCity">Город</label><input type="text" id="eCity" name="city" maxlength="60"><div class="field-error"></div></div>
+      </div>
+      <div class="field" data-field="email"><label for="eEmail">E-mail <span class="req">*</span></label><input type="email" id="eEmail" name="email" maxlength="254"><div class="field-error"></div></div>
+      <div class="field" data-field="project"><label for="eProject">Работа <span class="req">*</span></label><select id="eProject" name="project"><option value="">— выберите —</option></select><div class="field-error"></div></div>
+      <div class="field" data-field="rating"><fieldset class="rating-input"><legend>Оценка <span class="req">*</span></legend><input type="radio" name="rating" id="e5" value="5"><label for="e5">5 ★</label><input type="radio" name="rating" id="e4" value="4"><label for="e4">4 ★</label><input type="radio" name="rating" id="e3" value="3"><label for="e3">3 ★</label><input type="radio" name="rating" id="e2" value="2"><label for="e2">2 ★</label><input type="radio" name="rating" id="e1" value="1"><label for="e1">1 ★</label></fieldset><div class="field-error"></div></div>
+      <div class="field" data-field="comment"><label for="eComment">Текст <span class="req">*</span></label><textarea id="eComment" name="comment" maxlength="1000"></textarea><div class="field-error"></div></div>
+      <div class="field"><label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" name="approved"> Показывать на сайте</label></div>
+      <button class="btn" type="submit">Сохранить</button>
+      <div class="alert" id="editResult" role="status"></div>
+    </form>
+  </div></div>
+  <footer class="site-footer">
+    <p class="footer-word" aria-hidden="true">HIRO</p>
+    <div class="footer-inner">
+      <div><b>Базарбай Ислам</b>, псевдоним hiro<br>Группа WD-2-135. Учебный проект — сайт-портфолио по практике ИСА ПТК, 2026</div>
+      <div class="footer-links"><a href="works.html">Учебные работы</a><a href="feedback.html">Оставить отзыв</a><a href="admin.html">Вход для владельца</a></div>
+    </div>
+  </footer>
+  <script src="js/works-data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/database.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

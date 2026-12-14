@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Какие HTML-элементы, CSS-свойства и функции JavaScript использованы в портфолио.">
+  <title>HTML, CSS и JavaScript — hiro, портфолио Базарбая Ислама</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/hiro.css">
+  <link rel="stylesheet" href="css/polish.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+  <script src="js/theme.js"></script>
+</head>
+<body data-section="tech">
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#content">Перейти к содержимому</a>
+  <header class="header">
+    <div class="header-inner">
+      <a class="logo" href="index.html" aria-label="hiro — на главную"><span class="logo-mark" aria-hidden="true">h</span><span class="logo-text">hiro<small>Базарбай Ислам</small></span></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainNav">Меню</button>
+      <nav class="nav" id="mainNav" aria-label="Разделы сайта"><a href="index.html">Главная</a><a href="works.html">Учебные работы</a><a href="models.html">Blender</a><a href="figma.html">Figma</a><a href="ux.html">UX/UI</a><a href="tech.html" class="active" aria-current="page">HTML, CSS, JS</a><a href="feedback.html">Отзывы</a></nav>
+      <div class="header-actions">
+        <button class="search-btn" type="button" aria-label="Поиск по сайту" title="Поиск по сайту (Ctrl+K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>Поиск</span><kbd>Ctrl K</kbd></button>
+        <button class="fx-btn" type="button" aria-pressed="true" aria-label="3D-графика">3D</button>
+        <button class="theme-btn" type="button" aria-label="Сменить тему">☾</button>
+      </div>
+    </div>
+  </header>
+  <div class="hero hero--video">
+    <div class="hero-bg" aria-hidden="true"><video autoplay muted loop playsinline preload="metadata" poster="video/contours.jpg"><source src="video/contours.mp4" type="video/mp4"></video></div><div class="hero-inner">
+    <span class="step">Веб-разработка и базы данных</span>
+    <h1>Как сделан этот сайт</h1>
+    <p>Сайт написан вручную на HTML, CSS и JavaScript. Разметка, стили и скрипты лежат в отдельных файлах. Ниже — что именно использовано и как это влияет на сайт.</p>
+  </div></div>
+  <main class="page" id="content">
+    <div data-tabs>
+      <div class="tabs" role="tablist" aria-label="Технологии">
+        <button class="tab-btn" type="button" role="tab" aria-selected="true" data-tab="tab-html">HTML · 18</button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="tab-css">CSS · 17</button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="tab-js">JavaScript · 9</button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="tab-files">Структура и база данных</button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="tab-learn">Что изучено</button>
+      </div>
+      <div class="tab-panel" id="tab-html" role="tabpanel"><p class="section-lead">Элементы HTML, которые использованы на страницах портфолио, и пример из моего кода.</p><div class="code-grid"><div class="code-card"><h3><code>&lt;header&gt;</code></h3><p>Шапка сайта с логотипом, меню и кнопкой темы — одинаковая на всех страницах.</p><pre><code>&lt;header class=&quot;header&quot;&gt;
+  &lt;a class=&quot;logo&quot; href=&quot;index.html&quot;&gt;hiro&lt;/a&gt;
+  &lt;nav class=&quot;nav&quot;&gt;…&lt;/nav&gt;
+&lt;/header&gt;</code></pre></div><div class="code-card"><h3><code>&lt;nav&gt;</code></h3><p>Группа ссылок для перехода между разделами; помогает и экранным дикторам.</p><pre><code>&lt;nav class=&quot;nav&quot; aria-label=&quot;Разделы сайта&quot;&gt;
+  &lt;a href=&quot;works.html&quot;&gt;Учебные работы&lt;/a&gt;
+&lt;/nav&gt;</code></pre></div><div class="code-card"><h3><code>&lt;main&gt;</code></h3><p>Основное содержимое страницы. Ссылка «Перейти к содержимому» ведёт именно сюда.</p><pre><code>&lt;main class=&quot;page&quot; id=&quot;content&quot;&gt;…&lt;/main&gt;</code></pre></div><div class="code-card"><h3><code>&lt;section&gt;</code></h3><p>Смысловые части страницы с заголовком: «Обо мне», «Разделы сайта», каждая учебная работа.</p><pre><code>&lt;section aria-labelledby=&quot;aboutTitle&quot;&gt;
+  &lt;h2 id=&quot;aboutTitle&quot;&gt;Обо мне&lt;/h2&gt;
+&lt;/section&gt;</code></pre></div><div class="code-card"><h3><code>&lt;article&gt;</code></h3><p>Самостоятельные блоки: карточка отзыва, прототип Figma, панель «Кто я».</p><pre><code>&lt;article class=&quot;review&quot;&gt;
+  &lt;h3&gt;Мария&lt;/h3&gt;&lt;p&gt;Удобная навигация…&lt;/p&gt;
+&lt;/article&gt;</code></pre></div><div class="code-card"><h3><code>&lt;aside&gt;</code></h3><p>Дополнительная информация сбоку: оглавление в каждой учебной работе.</p><pre><code>&lt;aside class=&quot;toc&quot; aria-label=&quot;Содержание работы&quot;&gt;…&lt;/aside&gt;</code></pre></div><div class="code-card"><h3><code>&lt;footer&gt;</code></h3><p>Подвал: автор, группа, год и пометка об учебном проекте.</p><pre><code>&lt;footer class=&quot;site-footer&quot;&gt;
+  &lt;b&gt;Базарбай Ислам&lt;/b&gt; · группа WD-2-135 · 2026
+&lt;/footer&gt;</code></pre></div><div class="code-card"><h3><code>&lt;figure&gt; и &lt;figcaption&gt;</code></h3><p>Изображение с подписью: рендеры Blender и снимки экрана диагностики.</p><pre><code>&lt;figure&gt;
+  &lt;img src=&quot;img/3d-robot.jpg&quot; alt=&quot;Робот&quot;&gt;
+  &lt;figcaption&gt;Финальный рендер&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre></div><div class="code-card"><h3><code>&lt;table&gt;</code></h3><p>Таблицы сравнения ОС, процессоров, антивирусов и этапов работы в Blender.</p><pre><code>&lt;table&gt;
+  &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Этап&lt;/th&gt;&lt;th&gt;Инструменты&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+  &lt;tbody&gt;…&lt;/tbody&gt;
+&lt;/table&gt;</code></pre></div><div class="code-card"><h3><code>&lt;form&gt;</code></h3><p>Форма отзыва: отправка обрабатывается JavaScript без перезагрузки.</p><pre><code>&lt;form id=&quot;reviewForm&quot; novalidate&gt;…&lt;/form&gt;</code></pre></div><div class="code-card"><h3><code>&lt;fieldset&gt; и &lt;legend&gt;</code></h3><p>Группировка полей формы: «О вас» и «Отзыв», а также выбор оценки.</p><pre><code>&lt;fieldset class=&quot;rating-input&quot;&gt;
+  &lt;legend&gt;Оценка&lt;/legend&gt;…
+&lt;/fieldset&gt;</code></pre></div><div class="code-card"><h3><code>&lt;input&gt;, &lt;select&gt;, &lt;textarea&gt;</code></h3><p>Поля ввода разных типов: text, email, search, radio, выпадающий список и многострочный текст.</p><pre><code>&lt;input type=&quot;email&quot; name=&quot;email&quot; required&gt;
+&lt;select name=&quot;project&quot; required&gt;…&lt;/select&gt;
+&lt;textarea name=&quot;comment&quot; maxlength=&quot;1000&quot;&gt;&lt;/textarea&gt;</code></pre></div><div class="code-card"><h3><code>&lt;button&gt;</code></h3><p>Кнопки действий: меню, тема, вкладки, раскрытие блоков, отправка формы.</p><pre><code>&lt;button class=&quot;theme-btn&quot; type=&quot;button&quot;
+        aria-label=&quot;Сменить тему&quot;&gt;☾&lt;/button&gt;</code></pre></div><div class="code-card"><h3><code>&lt;iframe&gt;</code></h3><p>Встраивание интерактивного прототипа Figma прямо на страницу.</p><pre><code>&lt;iframe src=&quot;https://www.figma.com/embed?…&quot;
+        allowfullscreen loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;</code></pre></div><div class="code-card"><h3><code>&lt;time&gt;</code></h3><p>Дата отзыва в машиночитаемом виде.</p><pre><code>&lt;time datetime=&quot;2026-11-27T18:05:00Z&quot;&gt;27 ноября 2026 г.&lt;/time&gt;</code></pre></div><div class="code-card"><h3><code>&lt;canvas&gt;</code></h3><p>Холст, на котором Three.js рисует 3D: слово HIRO, цепь и кристалл на главной, фигуру в шапке каждого раздела. Холст создаётся скриптом внутри блока.</p><pre><code>&lt;div class=&quot;stage&quot; id=&quot;stage&quot; aria-hidden=&quot;true&quot;&gt;
+  &lt;canvas&gt;&lt;/canvas&gt; &lt;!-- добавляет js/scene3d.js --&gt;
+&lt;/div&gt;</code></pre></div><div class="code-card"><h3><code>&lt;dialog&gt;</code></h3><p>Окно поиска по всему сайту. Встроенный элемент сам затемняет фон, держит фокус внутри и закрывается клавишей Esc.</p><pre><code>&lt;dialog class=&quot;palette&quot; aria-label=&quot;Поиск по сайту&quot;&gt;
+  &lt;input type=&quot;search&quot; placeholder=&quot;Найти работу…&quot;&gt;
+  &lt;ul role=&quot;listbox&quot;&gt;&lt;/ul&gt;
+&lt;/dialog&gt;</code></pre></div><div class="code-card"><h3><code>&lt;kbd&gt;</code></h3><p>Обозначение клавиш в подсказках: так посетитель видит, что поиск открывается сочетанием Ctrl + K.</p><pre><code>&lt;kbd&gt;Ctrl&lt;/kbd&gt; + &lt;kbd&gt;K&lt;/kbd&gt;</code></pre></div></div></div>
+      <div class="tab-panel" id="tab-css" role="tabpanel" hidden><p class="section-lead">Стили — в файлах <code>css/style.css</code> и <code>css/hiro.css</code>. Вот свойства, которые сильнее всего влияют на вид сайта.</p><div class="code-grid"><div class="code-card"><h3><code>display: flex / grid</code></h3><p>Раскладка элементов: шапка — Flexbox, карточки и статистика — Grid.</p><pre><code>.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}</code></pre></div><div class="code-card"><h3><code>gap</code></h3><p>Одинаковые промежутки между карточками, кнопками и чипами без лишних отступов.</p><pre><code>.chips { display: flex; gap: 8px; }</code></pre></div><div class="code-card"><h3><code>justify-content и align-items</code></h3><p>Выравнивание по главной и поперечной осям: логотип слева, кнопки справа, всё по центру по вертикали.</p><pre><code>.header-inner {
+  display: flex;
+  align-items: center;
+}</code></pre></div><div class="code-card"><h3><code>flex-wrap</code></h3><p>Чипы фильтра и кнопки переносятся на новую строку на узком экране.</p><pre><code>.chips { flex-wrap: wrap; }</code></pre></div><div class="code-card"><h3><code>margin и padding</code></h3><p>Внешние и внутренние отступы: воздух вокруг блоков и внутри карточек.</p><pre><code>section.block {
+  padding: 22px 24px;
+  margin-bottom: 18px;
+}</code></pre></div><div class="code-card"><h3><code>border-radius</code></h3><p>Скругление углов карточек, кнопок и полей — интерфейс выглядит мягче.</p><pre><code>.card { border-radius: 12px; }</code></pre></div><div class="code-card"><h3><code>position: sticky / fixed</code></h3><p>Шапка и оглавление остаются на экране при прокрутке, кнопка «наверх» закреплена в углу.</p><pre><code>.header { position: sticky; top: 0; }
+.to-top { position: fixed; right: 18px; }</code></pre></div><div class="code-card"><h3><code>color и background</code></h3><p>Цвета текста и фона берутся из переменных — поэтому работает тёмная тема.</p><pre><code>body {
+  background: var(--bg);
+  color: var(--text);
+}</code></pre></div><div class="code-card"><h3><code>Переменные CSS (--accent)</code></h3><p>Вся палитра задаётся в одном месте и подменяется для тёмной темы.</p><pre><code>:root[data-theme=&quot;dark&quot;] {
+  --bg: #11151c;
+  --text: #e4e9f1;
+}</code></pre></div><div class="code-card"><h3><code>font-weight и font-size</code></h3><p>Иерархия текста: жирные крупные заголовки, обычный основной текст.</p><pre><code>.welcome h1 {
+  font-size: clamp(32px, 5.5vw, 52px);
+  font-weight: 700;
+}</code></pre></div><div class="code-card"><h3><code>text-decoration</code></h3><p>У ссылок-карточек и меню убрано подчёркивание, они выглядят как кнопки.</p><pre><code>.nav a { text-decoration: none; }</code></pre></div><div class="code-card"><h3><code>width / max-width</code></h3><p>Ограничение ширины текста для удобного чтения и картинок, которые не выходят за экран.</p><pre><code>.page { max-width: 1100px; }
+figure img { max-width: 100%; }</code></pre></div><div class="code-card"><h3><code>transition и :hover</code></h3><p>Плавная реакция карточки на наведение — обратная связь без лишней анимации.</p><pre><code>.card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}</code></pre></div><div class="code-card"><h3><code>@media</code></h3><p>Адаптивность: на экранах уже 860 px меню прячется под кнопку, колонки становятся одной.</p><pre><code>@media (max-width: 860px) {
+  .two-col { grid-template-columns: 1fr; }
+}</code></pre></div><div class="code-card"><h3><code>backdrop-filter</code></h3><p>Эффект матового стекла: шапка и карточки размывают то, что под ними, — 3D-сцену и фон.</p><pre><code>.header {
+  backdrop-filter: blur(18px) saturate(140%);
+}</code></pre></div><div class="code-card"><h3><code>background-clip: text</code></h3><p>Хромовые цифры и большое слово HIRO в подвале: градиент виден только внутри букв.</p><pre><code>.number b {
+  background: var(--chrome-text);
+  background-clip: text;
+  color: transparent;
+}</code></pre></div><div class="code-card"><h3><code>position: sticky</code></h3><p>Скролл-история на главной: экран с кристаллом «прилипает», пока страница прокручивается через четыре главы.</p><pre><code>.story { height: 420vh; }
+.story-sticky { position: sticky; top: 0; height: 100svh; }</code></pre></div></div></div>
+      <div class="tab-panel" id="tab-js" role="tabpanel" hidden><p class="section-lead">JavaScript выполняет реальные действия: ищет, фильтрует, проверяет, сохраняет и считает.</p><div class="code-grid"><div class="code-card"><h3>Переключение светлой и тёмной темы</h3><p class="hint">js/theme.js, js/main.js</p><p>Кнопка в шапке меняет атрибут data-theme у <html>, выбор сохраняется в localStorage и применяется до отрисовки страницы.</p><pre><code>themeBtn.addEventListener(&quot;click&quot;, () =&gt; {
+  const next = root.dataset.theme === &quot;dark&quot; ? &quot;light&quot; : &quot;dark&quot;;
+  root.dataset.theme = next;
+  localStorage.setItem(&quot;theme&quot;, next);
+});</code></pre></div><div class="code-card"><h3>Поиск и фильтрация работ</h3><p class="hint">js/works.js</p><p>Карточки работ создаются из массива автоматически; поиск по словам и кнопки-разделы фильтруют их, счётчик показывает количество найденных.</p><pre><code>const found = WORKS.filter(w =&gt;
+  (group === &quot;all&quot; || w.group === group) &amp;&amp;
+  text(w).includes(query));</code></pre></div><div class="code-card"><h3>Форма с проверкой данных и база данных</h3><p class="hint">js/validation.js, js/database.js, js/feedback.js</p><p>Проверка обязательных полей и формата e-mail, сохранение в базу, вывод карточек, поиск, сортировка и средняя оценка.</p><pre><code>await ReviewsDB.add(data);
+form.reset();
+await loadReviews(); // повторный запрос к базе</code></pre></div><div class="code-card"><h3>Вкладки, раскрывающиеся блоки, модальные окна</h3><p class="hint">js/main.js</p><p>Вкладки на этой странице, принципы UX раскрываются по клику, детали прототипов открываются в модальном окне (Esc закрывает).</p><pre><code>btn.setAttribute(&quot;aria-expanded&quot;, String(!open));
+body.hidden = open;</code></pre></div><div class="code-card"><h3>Счётчик проектов</h3><p class="hint">js/home.js</p><p>На главной количество работ считается из каталога, а не вписано вручную.</p><pre><code>works: WORKS.filter(w =&gt; ![&quot;design&quot;, &quot;web&quot;].includes(w.group)).length</code></pre></div><div class="code-card"><h3>Галерея-лайтбокс и кнопка «наверх»</h3><p class="hint">js/main.js</p><p>Клик по картинке открывает её крупно в высоком качестве; кнопка «↑» появляется после прокрутки.</p><pre><code>big.src = img.dataset.full || img.src;
+lightbox.classList.add(&quot;open&quot;);</code></pre></div><div class="code-card"><h3>3D-сцена на Three.js</h3><p class="hint">js/scene3d.js</p><p>Хромовое слово HIRO следит за курсором, цепь из 80+ звеньев (один InstancedMesh) протягивается при прокрутке, кристалл делает оборот за историю, а цвет света берётся из атрибута data-light текущего блока.</p><pre><code>const chain = new THREE.InstancedMesh(linkGeo, chrome, LINKS);
+const t = (i / LINKS + offset) % 1;
+tmp.position.copy(curve.getPointAt(t));
+if (i % 2) tmp.rotateY(Math.PI / 2); // звенья сцеплены</code></pre></div><div class="code-card"><h3>Поиск по всему сайту</h3><p class="hint">js/main.js</p><p>Ctrl + K или «/» открывают окно поиска. Скрипт ищет по страницам, работам и их результатам, сортирует по совпадениям, стрелки выбирают результат, Enter открывает.</p><pre><code>const score = words.reduce((s, w) =&gt;
+  s + (title.includes(w) ? 3 : hay.includes(w) ? 1 : -99), 0);</code></pre></div><div class="code-card"><h3>Включение и выключение 3D</h3><p class="hint">js/main.js, js/theme.js</p><p>Кнопка «3D» в шапке отключает графику на слабых компьютерах. Выбор сохраняется в localStorage и применяется ещё до отрисовки страницы.</p><pre><code>localStorage.setItem(&quot;hiro-3d&quot;, next);
+if (fx === &quot;off&quot;) root.classList.add(&quot;no-3d&quot;);</code></pre></div></div></div>
+      <div class="tab-panel" id="tab-files" role="tabpanel" hidden>
+        <div class="about-grid">
+          <div class="panel"><h3>Структура проекта</h3><pre><code>портфолио/
+├── index.html          главная
+├── works.html          каталог работ
+├── safety.html …       учебные работы (6 страниц)
+├── models.html         Blender
+├── figma.html          прототипы
+├── ux.html, tech.html  принципы и технологии
+├── feedback.html       отзывы (форма + база)
+├── admin.html          панель владельца
+├── css/style.css      основные стили
+├── css/hiro.css       стиль hiro: хром, стекло, 3D-блоки
+├── js/                 скрипты по назначению
+│   └── scene3d.js      3D-сцены на Three.js
+├── img/, models/       картинки и файлы .blend
+└── database/setup.sql  таблица и права в Supabase</code></pre></div>
+          <div class="panel"><h3>Как работает база данных</h3><ol><li>Посетитель заполняет форму — JavaScript проверяет поля.</li><li>Данные сохраняются в таблицу <code>reviews</code>.</li><li>Скрипт снова запрашивает записи и сам создаёт карточки.</li><li>Посетители видят только имя, оценку и текст — e-mail скрыт.</li><li>Изменять и удалять записи может только владелец после входа.</li></ol><p>Сейчас база работает в режиме <b>IndexedDB</b> (встроенная база браузера). После подключения проекта Supabase (файл <code>database/setup.sql</code>) те же функции работают с облачной PostgreSQL, и отзывы видны всем посетителям.</p></div>
+        </div>
+      </div>
+      <div class="tab-panel" id="tab-learn" role="tabpanel" hidden>
+        <p class="section-lead">Темы, которые я изучил и применил на практике по материалам курса.</p>
+        <div class="table-wrap"><table><thead><tr><th>Тема</th><th>Что освоено</th></tr></thead><tbody><tr><td><b>HTML</b></td><td>семантические элементы header, nav, main, section, article, aside, footer, figure; формы, fieldset и legend; audio, canvas, embed, track; комментарии</td></tr><tr><td><b>CSS</b></td><td>text-decoration, font-weight, margin, padding, float, border-radius, width/height, position; Flexbox: display: flex, justify-content, flex-direction, flex-wrap, align-items, align-self, flex-flow</td></tr><tr><td><b>Git и GitHub</b></td><td>репозиторий, коммит, ветка, pull request и слияние; команды git add, reset, branch, checkout, clone, pull, push</td></tr><tr><td><b>Базы данных и SQL</b></td><td>таблицы, первичный и внешний ключ; CREATE TABLE, INSERT, SELECT, WHERE, ORDER BY, LIMIT, COUNT, UPDATE, DELETE; CRUD; путь данных «страница → сервер → база»</td></tr><tr><td><b>JavaScript</b></td><td>типы данных, операторы, условия, циклы, функции, события, массивы, классы и объекты, строки, Math и Date, отладка, DOM и BOM, JSON, XMLHttpRequest, промисы и fetch</td></tr></tbody></table></div>
+        <h3>Пример: учебная база «Электронная библиотека» на SQL</h3>
+        <pre><code>CREATE TABLE Books (
+  id INTEGER PRIMARY KEY,
+  title TEXT, author TEXT, genre TEXT, year INTEGER
+);
+INSERT INTO Books (id, title, author, genre, year) VALUES
+  (1, &#x27;Маленький принц&#x27;, &#x27;Экзюпери&#x27;, &#x27;Сказка&#x27;, 1943),
+  (2, &#x27;Белый пароход&#x27;, &#x27;Айтматов&#x27;, &#x27;Повесть&#x27;, 1970),
+  (3, &#x27;1984&#x27;, &#x27;Оруэлл&#x27;, &#x27;Антиутопия&#x27;, 1949);
+-- поиск, сортировка, подсчёт
+SELECT * FROM Books WHERE author = &#x27;Айтматов&#x27;;
+SELECT * FROM Books WHERE year &gt; 1945 ORDER BY title;
+SELECT * FROM Books ORDER BY year DESC LIMIT 5;
+SELECT COUNT(*) FROM Books;
+-- изменение и удаление
+UPDATE Books SET genre = &#x27;Роман&#x27; WHERE id = 3;
+DELETE FROM Books WHERE id = 2;</code></pre>
+      </div>
+    </div>
+    <div class="pager"><a href="ux.html"><span>← Назад</span>Принципы UX/UI</a><a class="next" href="feedback.html"><span>Далее →</span>Отзывы и база данных</a></div>
+  </main>
+  <footer class="site-footer">
+    <p class="footer-word" aria-hidden="true">HIRO</p>
+    <div class="footer-inner">
+      <div><b>Базарбай Ислам</b>, псевдоним hiro<br>Группа WD-2-135. Учебный проект — сайт-портфолио по практике ИСА ПТК, 2026</div>
+      <div class="footer-links"><a href="works.html">Учебные работы</a><a href="feedback.html">Оставить отзыв</a><a href="admin.html">Вход для владельца</a></div>
+    </div>
+  </footer>
+  <script src="js/works-data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/scene3d.js"></script>
+</body>
+</html>

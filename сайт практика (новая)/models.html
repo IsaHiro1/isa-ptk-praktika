@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="3D-модели, созданные в Blender: робот, домик с деревом и ракета.">
+  <title>Работы в Blender — hiro, портфолио Базарбая Ислама</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/hiro.css">
+  <link rel="stylesheet" href="css/polish.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+  <script src="js/theme.js"></script>
+</head>
+<body data-section="models">
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#content">Перейти к содержимому</a>
+  <header class="header">
+    <div class="header-inner">
+      <a class="logo" href="index.html" aria-label="hiro — на главную"><span class="logo-mark" aria-hidden="true">h</span><span class="logo-text">hiro<small>Базарбай Ислам</small></span></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainNav">Меню</button>
+      <nav class="nav" id="mainNav" aria-label="Разделы сайта"><a href="index.html">Главная</a><a href="works.html">Учебные работы</a><a href="models.html" class="active" aria-current="page">Blender</a><a href="figma.html">Figma</a><a href="ux.html">UX/UI</a><a href="tech.html">HTML, CSS, JS</a><a href="feedback.html">Отзывы</a></nav>
+      <div class="header-actions">
+        <button class="search-btn" type="button" aria-label="Поиск по сайту" title="Поиск по сайту (Ctrl+K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>Поиск</span><kbd>Ctrl K</kbd></button>
+        <button class="fx-btn" type="button" aria-pressed="true" aria-label="3D-графика">3D</button>
+        <button class="theme-btn" type="button" aria-label="Сменить тему">☾</button>
+      </div>
+    </div>
+  </header>
+  <div class="hero"><div class="hero-inner">
+    <span class="step">3D-моделирование и дизайн интерфейсов</span>
+    <h1>Работы в Blender</h1>
+    <p>Три модели, собранные из базовых фигур: робот, домик с деревом и ракета. Нажмите на изображение, чтобы увеличить, или скачайте файл модели.</p>
+  </div></div>
+  <div class="layout">
+    <aside class="toc" aria-label="Содержание"><b>Содержание</b><a href="#robot">Робот</a><a href="#house">Домик с деревом</a><a href="#rocket">Ракета</a><a href="#process">Общие этапы работы</a><a href="#result">Итог</a></aside>
+    <main id="content"><section class="block" id="robot"><h2>Робот</h2>
+<p>Дружелюбный робот-персонаж с металлическим корпусом, светящимися глазами и кнопками на груди. Цель — собрать персонажа целиком из простых фигур.</p>
+<figure><img width="1280" height="960" decoding="async" src="img/3d-robot.jpg" data-full="img/3d-robot-hd.jpg" alt="Робот — 3D-модель, рендер из Blender" loading="lazy"><figcaption class="caption">Робот: финальный рендер (нажмите, чтобы открыть в высоком качестве)</figcaption></figure>
+<h3>Инструменты и элементы Blender</h3><ul class="tool-list"><li>Cube</li><li>Cylinder</li><li>UV Sphere</li><li>Bevel</li><li>Shade Smooth</li><li>Principled BSDF</li><li>Metallic</li><li>Emission</li></ul>
+<h3>Как создавалась модель</h3><ol><li>Корпус, голова и ноги — кубы, скруглённые модификатором Bevel.</li><li>Шея и руки — цилиндры, плечи и кисти — сферы.</li><li>Для корпуса подобран материал с высоким Metallic и низкой шероховатостью.</li><li>Глаза и кнопки светятся за счёт материала Emission.</li></ol>
+<p><a class="btn" href="models/robot.blend" download>Скачать модель (.blend)</a></p></section><section class="block" id="house"><h2>Домик с деревом</h2>
+<p>Небольшая уютная сцена: дом с двускатной крышей, окнами с рамами, дверью и трубой, рядом дерево и каменная дорожка.</p>
+<figure><img width="1280" height="960" decoding="async" src="img/3d-house.jpg" data-full="img/3d-house-hd.jpg" alt="Домик с деревом — 3D-модель, рендер из Blender" loading="lazy"><figcaption class="caption">Домик с деревом: финальный рендер (нажмите, чтобы открыть в высоком качестве)</figcaption></figure>
+<h3>Инструменты и элементы Blender</h3><ul class="tool-list"><li>Cube</li><li>Cone (4 грани)</li><li>Cylinder</li><li>UV Sphere</li><li>Scale / Rotate</li><li>Duplicate</li><li>Principled BSDF</li><li>Sun Light</li></ul>
+<h3>Как создавалась модель</h3><ol><li>Стены — масштабированный куб, крыша — конус с четырьмя гранями.</li><li>Окна и рамы — тонкие кубы, расставленные копированием (Shift+D).</li><li>Дерево — цилиндр-ствол и три сферы-кроны разного размера.</li><li>Дорожка — плоские цилиндры с малым числом граней, похожие на камни.</li></ol>
+<p><a class="btn" href="models/house.blend" download>Скачать модель (.blend)</a></p></section><section class="block" id="rocket"><h2>Ракета</h2>
+<p>Ракета на старте: корпус с полосой и иллюминатором, три стабилизатора и яркое пламя из сопла.</p>
+<figure><img width="1280" height="960" decoding="async" src="img/3d-rocket.jpg" data-full="img/3d-rocket-hd.jpg" alt="Ракета — 3D-модель, рендер из Blender" loading="lazy"><figcaption class="caption">Ракета: финальный рендер (нажмите, чтобы открыть в высоком качестве)</figcaption></figure>
+<h3>Инструменты и элементы Blender</h3><ul class="tool-list"><li>Cylinder</li><li>Cone</li><li>Cube</li><li>Rotate 120°</li><li>Bevel</li><li>Emission</li><li>Camera</li><li>Render</li></ul>
+<h3>Как создавалась модель</h3><ol><li>Корпус — цилиндр, нос — конус, сопло — сужающийся цилиндр.</li><li>Три стабилизатора — кубы, повёрнутые вокруг оси через каждые 120°.</li><li>Иллюминатор — цилиндр со стеклом и металлическим ободом.</li><li>Пламя — перевёрнутый конус с ярким материалом Emission.</li></ol>
+<p><a class="btn" href="models/rocket.blend" download>Скачать модель (.blend)</a></p></section>
+<section class="block" id="process"><h2>Общие этапы работы</h2><div class="table-wrap"><table><thead><tr><th>Этап</th><th>Что делал</th><th>Инструменты</th></tr></thead><tbody>
+<tr><td>Основа</td><td>Добавлял базовые фигуры и собирал из них форму модели</td><td>Add → Mesh: Cube, Cylinder, UV Sphere, Cone</td></tr>
+<tr><td>Компоновка</td><td>Менял размер, положение и поворот деталей</td><td>S — Scale, G — Grab, R — Rotate, Shift+D — копия</td></tr>
+<tr><td>Детализация</td><td>Скруглял острые края и сглаживал поверхность</td><td>Модификатор Bevel, Shade Smooth</td></tr>
+<tr><td>Материалы</td><td>Настраивал цвет, шероховатость, металличность и свечение</td><td>Principled BSDF: Base Color, Roughness, Metallic, Emission</td></tr>
+<tr><td>Сцена</td><td>Добавлял землю, солнечный свет и камеру</td><td>Plane, Sun Light, Camera</td></tr>
+<tr><td>Результат</td><td>Делал рендер и сохранял проект</td><td>F12 — Render, файл .blend</td></tr>
+</tbody></table></div></section>
+<section class="block" id="result"><h2>Итог</h2><p>Из простых примитивов можно собрать персонажа, здание и транспорт. Модификаторы делают модели аккуратнее, материалы — живее, а свет и камера превращают сцену в готовую картинку. Файлы .blend открываются в Blender 4 и новее.</p></section>
+<div class="pager"><a href="works.html"><span>← Назад</span>Все учебные работы</a><a class="next" href="figma.html"><span>Далее →</span>Прототипы в Figma</a></div></main>
+  </div>
+  <footer class="site-footer">
+    <p class="footer-word" aria-hidden="true">HIRO</p>
+    <div class="footer-inner">
+      <div><b>Базарбай Ислам</b>, псевдоним hiro<br>Группа WD-2-135. Учебный проект — сайт-портфолио по практике ИСА ПТК, 2026</div>
+      <div class="footer-links"><a href="works.html">Учебные работы</a><a href="feedback.html">Оставить отзыв</a><a href="admin.html">Вход для владельца</a></div>
+    </div>
+  </footer>
+  <script src="js/works-data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/scene3d.js"></script>
+</body>
+</html>
